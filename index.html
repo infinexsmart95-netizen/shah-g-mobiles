@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shah G Mobiles — shart bazar</title>
+<style>
+  :root{
+    --ink:#161311;
+    --paper:#EDE6D6;
+    --brass:#B8862F;
+    --signal:#1F6F5C;
+    --rule:#161311;
+    --card:#F6F1E4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Iowan Old Style', 'Georgia', serif;
+    line-height:1.5;
+  }
+  .util{
+    font-family:'Courier New', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:2px solid var(--rule);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0.9rem 1.5rem;
+  }
+  .brand{
+    font-size:1.25rem;font-weight:700;letter-spacing:0.02em;
+  }
+  .brand span{color:var(--brass);}
+  nav a{
+    color:var(--ink);text-decoration:none;margin-left:1.4rem;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--brass);outline:none;text-decoration:underline;}
+  nav{display:flex;align-items:center;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    border-bottom:2px solid var(--rule);
+    padding:5.5rem 1.5rem 4rem;
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1080px;margin:0 auto;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end;
+  }
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1.1rem;display:flex;align-items:center;gap:0.6rem;
+  }
+  .eyebrow::before{content:"●";color:var(--signal);font-size:0.6rem;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  h1{
+    font-size:clamp(2.4rem,5.5vw,4.4rem);
+    line-height:1.03;font-weight:700;letter-spacing:-0.01em;
+  }
+  h1 em{font-style:normal;color:var(--brass);}
+  .hero-sub{
+    margin-top:1.4rem;max-width:36ch;font-size:1.08rem;color:#3a342c;
+  }
+  .hero-cta{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn{
+    font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:0.08em;
+    font-size:0.82rem;padding:0.85rem 1.5rem;border:2px solid var(--rule);
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    transition:transform .15s ease;
+  }
+  .btn.alt{background:transparent;color:var(--ink);}
+  .btn:hover{transform:translate(-2px,-2px);}
+  .btn:focus-visible{outline:3px solid var(--signal);outline-offset:2px;}
+
+  /* sidecard - "signal bars" signature */
+  .signal-card{
+    border:2px solid var(--rule);background:var(--card);
+    padding:1.4rem;align-self:end;
+  }
+  .signal-card .util{color:#6b6354;margin-bottom:0.9rem;}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:1rem;}
+  .bars div{flex:1;background:var(--signal);}
+  .bars div:nth-child(1){height:25%;}
+  .bars div:nth-child(2){height:48%;}
+  .bars div:nth-child(3){height:70%;}
+  .bars div:nth-child(4){height:88%;}
+  .bars div:nth-child(5){height:100%;background:var(--brass);}
+  .signal-card p{font-size:0.95rem;}
+
+  section{padding:4rem 1.5rem;border-bottom:2px solid var(--rule);}
+  .wrap{max-width:1080px;margin:0 auto;}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.2rem;flex-wrap:wrap;gap:0.6rem;}
+  .section-head h2{font-size:1.9rem;}
+  .section-head .util{color:#6b6354;}
+
+  /* SERVICES */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--rule);}
+  .service{padding:1.8rem;border-right:2px solid var(--rule);}
+  .service:last-child{border-right:none;}
+  .service .num{font-family:'Courier New',monospace;color:var(--brass);font-size:0.85rem;}
+  .service h3{margin:0.6rem 0 0.5rem;font-size:1.2rem;}
+  .service p{font-size:0.92rem;color:#4a443a;}
+
+  /* PRODUCTS */
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:2px solid var(--rule);}
+  .product{background:var(--card);padding:1.6rem 1.2rem;text-align:center;}
+  .product .glyph{font-size:1.8rem;margin-bottom:0.6rem;}
+  .product .label{font-family:'Courier New',monospace;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;}
+
+  /* REVIEWS */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .review{border:2px solid var(--rule);background:var(--card);padding:1.4rem;}
+  .review .stars{color:var(--brass);letter-spacing:0.15em;margin-bottom:0.7rem;}
+  .review p{font-size:0.93rem;color:#3a342c;}
+  .review .who{margin-top:0.9rem;font-family:'Courier New',monospace;font-size:0.75rem;color:#6b6354;text-transform:uppercase;}
+
+  /* HOURS + CONTACT */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+  table{width:100%;border-collapse:collapse;font-size:0.95rem;}
+  td{padding:0.55rem 0;border-bottom:1px solid #c9bfa6;}
+  td:last-child{text-align:right;font-family:'Courier New',monospace;}
+  tr.closed td:last-child{color:var(--brass);}
+  .contact-block{border:2px solid var(--rule);background:var(--card);padding:1.6rem;}
+  .contact-block a{color:var(--signal);text-decoration:none;border-bottom:1px solid var(--signal);}
+  .contact-block .row{margin-bottom:1rem;}
+  .contact-block .util{color:#6b6354;display:block;margin-bottom:0.2rem;}
+
+  footer{padding:2rem 1.5rem;text-align:center;}
+  footer .util{color:#6b6354;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .services{grid-template-columns:1fr;}
+    .service{border-right:none;border-bottom:2px solid var(--rule);}
+    .service:last-child{border-bottom:none;}
+    .products{grid-template-columns:repeat(2,1fr);}
+    .reviews{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
+    nav a{margin-left:0.9rem;font-size:0.85rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow::before{animation:none;}
+    .btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">SHAH G <span>MOBILES</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Open today · Guru Bazaar, Nankana Sahib</div>
+      <h1>Phones, sorted <em>honestly.</em></h1>
+      <p class="hero-sub">New and used mobiles, accessories, and repairs — checked in front of you before you pay, not after you leave.</p>
+      <div class="hero-cta">
+        <a class="btn" href="tel:+923047861430">Call +923047861430</a>
+        <a class="btn alt" href="#visit">Get directions</a>
+      </div>
+    </div>
+    <div class="signal-card">
+      <span class="util">Network status</span>
+      <div class="bars">
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <p>Full bars on stock, every day but Friday. Walk in, ask to see the unit working before it's wrapped.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <span class="util">03 counters</span>
+    </div>
+    <div class="services">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Sales</h3>
+        <p>New and used handsets across budgets, demonstrated on the spot — screen, battery, camera, all checked together.</p>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>Repair</h3>
+        <p>Screens, batteries, charging ports, and software faults. You're told the problem before any work starts.</p>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Accessories</h3>
+        <p>Cases, chargers, earphones, and memory cards. Pick what you need, no upsell at the counter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>On the shelf</h2>
+      <span class="util">Ask for current stock</span>
+    </div>
+    <div class="products">
+      <div class="product"><div class="glyph">📱</div><div class="label">Smartphones</div></div>
+      <div class="product"><div class="glyph">🔋</div><div class="label">Batteries</div></div>
+      <div class="product"><div class="glyph">🛡️</div><div class="label">Cases &amp; Screens</div></div>
+      <div class="product"><div class="glyph">🎧</div><div class="label">Earphones</div></div>
+      <div class="product"><div class="glyph">🔌</div><div class="label">Chargers</div></div>
+      <div class="product"><div class="glyph">💾</div><div class="label">Memory Cards</div></div>
+      <div class="product"><div class="glyph">🛠️</div><div class="label">Repairs</div></div>
+      <div class="product"><div class="glyph">📶</div><div class="label">SIMs</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What people say</h2>
+      <span class="util">4.0 average · 90 reviews</span>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Good place to purchase mobiles — good persons, helpful with the whole buying process.</p>
+        <div class="who">Local customer</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Nice products and very cooperative staff. Shah G himself is known as a good, fair dealing man.</p>
+        <div class="who">Local customer</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <p>Bought a Pixel here; the seller was cooperative throughout but a minor cosmetic detail should've been pointed out upfront. Still recommended.</p>
+        <div class="who">Local customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Hours &amp; contact</h2>
+      <span class="util">Guru Bazaar, Mohalla Ghala Mandi</span>
+    </div>
+    <div class="info-grid">
+      <table>
+        <tr><td>Sunday</td><td>12:00 – 9:00 PM</td></tr>
+        <tr><td>Monday</td><td>12:00 – 9:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>12:00 – 9:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>12:00 – 9:00 PM</td></tr>
+        <tr><td>Thursday</td><td>12:00 – 9:00 PM</td></tr>
+        <tr class="closed"><td>Friday</td><td>Closed</td></tr>
+        <tr><td>Saturday</td><td>12:00 – 9:00 PM</td></tr>
+      </table>
+      <div class="contact-block">
+        <div class="row">
+          <span class="util">Phone</span>
+          <a href="tel:+9203004535149">+92 03004535149</a>
+        </div>
+        <div class="row">
+          <span class="util">Address</span>
+          Shah Ji Mobile Opposite Karachi Biryani.Main Bazaar,Kabirwala,Punjab,Pakistan
+        </div>
+        <div class="row">
+          <span class="util">Map</span>
+          <a href="https://maps.app.goo.gl/a5iFA1RNDd1KZTQ18" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="util">Shah G Mobiles — Nankana Sahib, Pakistan</span>
+</footer>
+
+</body>
+</html>
